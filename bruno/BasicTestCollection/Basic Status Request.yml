@@ -6,10 +6,7 @@ info:
 http:
   method: GET
   url: http://127.0.0.1:8080/requests/status.xml
-  auth:
-    type: basic
-    username: ""
-    password: "{{process.env.VLC_PASS}}"
+  auth: inherit
 
 settings:
   encodeUrl: true
