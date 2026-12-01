@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: http://127.0.0.1:8080/requests/status.xml
+  url: http://{{process.env.VLC_ADDR}}:{{process.env.VLC_PORT}}/requests/status.xml
   auth: inherit
 
 settings:
