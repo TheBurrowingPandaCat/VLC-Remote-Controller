@@ -1,0 +1,23 @@
+info:
+  name: Enqueue Video
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: http://{{process.env.VLC_ADDR}}:{{process.env.VLC_PORT}}/requests/status.xml?command=in_enqueue&input=<uri>
+  params:
+    - name: command
+      value: in_enqueue
+      type: query
+    - name: input
+      value: <uri>
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,20 @@
+info:
+  name: Toggle Loop
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: http://{{process.env.VLC_ADDR}}:{{process.env.VLC_PORT}}/requests/status.xml?command=pl_loop
+  params:
+    - name: command
+      value: pl_loop
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
