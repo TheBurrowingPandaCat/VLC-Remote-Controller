@@ -32,20 +32,39 @@ def send_command(command_string):
     load_dotenv()
     vlc_url = "http://" + str(os.getenv("VLC_ADDR")) + ":" + str(os.getenv("VLC_PORT")) + "/requests/status.xml" + command_string
     vlc_auth = ('', str(os.getenv("VLC_PASS")))
-    status_response = requests.get(vlc_url, auth = vlc_auth)
 
-    response_tree = ET.ElementTree(ET.fromstring(status_response.text))
-    response_root = response_tree.getroot()
-    currently_playing = ''
-    for info in response_root.findall('./information/category/info'):
-        if info.attrib['name'] == "filename":
-            currently_playing = info.text
-            break
-    
-    if currently_playing == '':
-        currently_playing = "Nothing"
+    page_reponse = ''
 
-    print(status_response)
+    try:
+        status_response = requests.get(vlc_url, auth = vlc_auth)
 
-    return HttpResponse("<p>Basic status request response will go here.</p>" \
-        + "<p>Currently Playing: " + currently_playing + "</p>")
+        response_tree = ET.ElementTree(ET.fromstring(status_response.text))
+        response_root = response_tree.getroot()
+        currently_playing = ''
+        for info in response_root.findall('./information/category/info'):
+            if info.attrib['name'] == "filename":
+                currently_playing = info.text
+                break
+
+        if currently_playing == '':
+            currently_playing = "Nothing"
+
+        print(status_response)
+        if status_response.status_code < 300:
+            page_reponse = "<p>Basic status request response will go here.</p>" \
+            + "<p>Currently Playing: " + currently_playing + "</p>"
+        else:
+            page_reponse = "<h1>Could Not Connect</h1><p>Possible Issues:</p>" \
+            + "<ul><li>VLC Player is not running</li><li>Server address is not in allowed VLC hosts</li>" \
+            + "<li>VLC URL is incorrect</li><li>VLC password is incorrect</li></ul>"
+    except requests.exceptions.ConnectionError as err:
+        print(type(err))
+        print(err)
+
+        # Removed password possibility, as that will return code 401 instead of an exception
+        page_reponse = "<h1>Could Not Connect</h1><p>Possible Issues:</p>" \
+        + "<ul><li>VLC Player is not running</li><li>Server address is not in allowed VLC hosts</li><li>VLC URL is incorrect</li></ul>"
+    except requests.exceptions.InvalidURL:
+        page_reponse = "<h1>Could Not Connect</h1><p>URL " + vlc_url + " is not valid</p>"
+
+    return HttpResponse(page_reponse)
