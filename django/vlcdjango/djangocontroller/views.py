@@ -7,6 +7,30 @@ import xml.etree.ElementTree as ET
 def index(request):
     return send_command('')
 
+# Channel Setup
+def add_video_to_channel(request):
+    # Takes in a file address on the VLC running system to add as a video on the channel
+    page_response = "<p>Endpoint currently unimplemented</p>"
+    return HttpResponse(page_response)
+    
+def remove_video_from_channel(request):
+    # Takes in a file address or file name to remove from the channel
+    page_response = "<p>Endpoint currently unimplemented</p>"
+    return HttpResponse(page_response)
+
+def add_tag_to_channel_video(request):
+    # Takes in a tag and a file address or file name.
+    # Associates the tag with the video for organization
+    page_response = "<p>Endpoint currently unimplemented</p>"
+    return HttpResponse(page_response)
+
+def remove_tag_from_channel_video(request):
+    # Takes in a tag and a file address or file name.
+    # Disassociates the tag with the video for organization
+    page_response = "<p>Endpoint currently unimplemented</p>"
+    return HttpResponse(page_response)
+
+# Basic commands
 def play_next(request):
     return send_command('?command=pl_next')
 
